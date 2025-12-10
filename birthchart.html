@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birth Chart SVG</title>
+    <style>
+    /* Centering the body content */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(to right, #5c330d, #6e0808);
+      flex-direction: column;
+    }
+
+    /* nav {
+      width: 100%;
+      background-color: #222;
+      padding: 10px 20px;
+      color: white;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav .logo img {
+      vertical-align: middle;
+      margin-right: 6px;
+    } */
+
+    .container {
+      background: white;
+      padding: 30px;
+      margin-top: 80px; /* space for navbar */
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 600px;
+    }
+
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .horizontal-fields {
+      display: flex;
+      gap: 15px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    label {
+      flex: 1;
+      min-width: 100px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #4a148c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-top: 0;
+    }
+
+    #svgContainer {
+      margin-top: 20px;
+    }
+  </style>
+    
+  </head>
+  <link rel="stylesheet" href="stylee.css">
+<nav>
+   <a href="astro2.html" alt=""> StarSync</a>
+            <a href="astro2.html">Home</a>
+            <a href="astro2.html#Horoscopes">Horoscopes</a>
+            <a href="http://localhost:5173">Shop</a>
+            <a href="booking.html">Book</a>
+            
+           
+            
+            <a href="astro2.html#contact">Contact</a>
+            <a href="#" onclick="openModal()">Login</a>
+</nav>
+  <body>
+    <form id="horoscopeForm" style="margin-top: 80px;">
+
+     
+      <h1>Generate Horoscope Chart (SVG)</h1>
+    
+      <h2>Birth Details</h2>
+      <div class="form-fields">
+      <div class="horizontal-fields">
+        
+      <label>Year: <input type="number" placeholder="year" name="year" required /></label>
+      <label>Month: <input type="number" placeholder="month" name="month" required /></label>
+      <label>Date: <input type="number" placeholder="date" name="date" required /></label><br />
+    </div>
+    <br>
+    <div class="horizontal-fields">
+      <label>Hours: <input type="number" placeholder="hours" name="hours" required /></label><br />
+      <label>Minutes: <input type="number" placeholder="minutes" name="minutes" required /></label
+      ><br />
+      <label>Seconds: <input type="number" placeholder="seconds" name="seconds" value="0" /></label
+      ><br />
+    </div>
+    <br>
+      <label>Place:
+  <input type="text" name="place" id="placeInput" placeholder="Enter Place" list="placeSuggestions" autocomplete="off" required />
+  <datalist id="placeSuggestions"></datalist>
+</label>
+
+      </div>
+      <h2>Settings</h2>
+      <label
+        >Observation Point:
+        <select name="observationPoint">
+          <option value="geocentric">Geocentric</option>
+          <option value="topocentric">Topocentric</option>
+        </select> </label
+      ><br />
+      <label
+        >Ayanamsha:
+        <input type="text" name="ayanamsha" value="lahiri" required /></label
+      ><br />
+      <button type="submit">Generate</button>
+    </form>
+    <pre id="result"></pre>
+    <div id="svgContainer">
+      <h2>Result</h2>
+    </div>
+    <script>
+  const placeInput = document.getElementById("placeInput");
+  const datalist = document.getElementById("placeSuggestions");
+  const geoKey = "767f6899c82f46ad875c63b1f4f3a244";
+
+  let debounceTimer;
+  placeInput.addEventListener("input", () => {
+    clearTimeout(debounceTimer);
+    const query = placeInput.value.trim();
+    if (query.length < 3) return;
+
+    debounceTimer = setTimeout(() => {
+      fetch(`https://api.opencagedata.com/geocode/v1/json?q=${encodeURIComponent(query)}&key=${geoKey}&countrycode=in&limit=8`)
+        .then((response) => response.json())
+        .then((data) => {
+          datalist.innerHTML = ""; // Clear previous suggestions
+          data.results.forEach((result) => {
+            const components = result.components;
+            // Show only if it's a city or state in India
+            if (
+              (components.city || components.town || components.village || components.state) &&
+              components.country_code === "in"
+            ) {
+              const placeName =
+                components.city || components.town || components.village || components.state;
+              const stateName = components.state || "";
+              const suggestion = `${placeName}, ${stateName}`;
+              const option = document.createElement("option");
+              option.value = suggestion;
+              datalist.appendChild(option);
+            }
+          });
+        })
+        .catch((error) => {
+          console.error("Autocomplete error:", error);
+        });
+    }, 300); // Debounce for 300ms
+  });
+</script>
+
+    <script>
+      document
+        .getElementById("horoscopeForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(e.target);
+          const place = formData.get("place");
+          
+
+          const apiKey = "767f6899c82f46ad875c63b1f4f3a244";
+          const url = `https://api.opencagedata.com/geocode/v1/json?q=${place}&key=${apiKey}`;
+
+          try {
+            const response = await fetch(url);
+            const data = await response.json();
+            console.log(data.results);
+
+            const { lat, lng } = data.results[0].geometry;
+
+            const body = {
+              year: parseInt(formData.get("year")),
+              month: parseInt(formData.get("month")),
+              date: parseInt(formData.get("date")),
+              hours: parseInt(formData.get("hours")),
+              minutes: parseInt(formData.get("minutes")),
+              seconds: parseInt(formData.get("seconds")),
+              latitude: lat,
+              longitude: lng,
+              timezone: 5.5,
+              settings: {
+                observation_point: formData.get("observationPoint"),
+                ayanamsha: formData.get("ayanamsha"),
+              },
+            };
+
+            try {
+              const response = await fetch(
+                "https://json.freeastrologyapi.com/horoscope-chart-svg-code",
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    // "x-api-key": "ShULLx2Ubc5bnucmNQuZx1Oql4XTurOJ9JJoVZQZ",
+                    "x-api-key":"ShULLx2Ubc5bnucmNQuZx1Oql4XTurOJ9JJoVZQZ",
+                  },
+                  body: JSON.stringify(body),
+                }
+              );
+
+              const result = await response.json();
+              // document.getElementById("result").textContent = JSON.stringify(
+              //   result,
+              //   null,
+              //   2
+              // );
+
+              if (result.output) {
+                document.getElementById("svgContainer").innerHTML =
+                  result.output;
+              } else {
+                document.getElementById("svgContainer").textContent =
+                  "SVG not available in response.";
+              }
+            } catch (error) {
+              document.getElementById("result").textContent =
+                "Error fetching data.";
+              console.error("Error:", error);
+            }
+          } catch (error) {
+            console.error("Error:", error);
+          }
+        });
+    </script>
+  </body>
+  <div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <div class="tab-buttons">
+      <button id="loginTab" class="active" onclick="showForm('login')">Login</button>
+      <button id="registerTab" onclick="showForm('register')">Register</button>
+    </div>
+
+    <form id="loginForm" style="display: flex; flex-direction: column;">
+      <input type="text" placeholder="Username" name="username" required />
+      <input type="password" placeholder="Password" name="password" required />
+      <button type="submit">Login</button>
+    </form>
+
+    <form id="registerForm" style="display: none; flex-direction: column;">
+      <input type="text" placeholder="Username" name="username" required />
+      <input type="email" placeholder="Email" name="email" required />
+      <input type="password" placeholder="Password" name="password" required />
+      <input type="password" placeholder="Confirm Password" name="confirm_password" required />
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</div>
+  <script>
+function openModal() {
+  document.getElementById('authModal').style.display = 'flex';
+  document.body.classList.add('modal-open');
+}
+
+function closeModal() {
+  document.getElementById('authModal').style.display = 'none';
+  document.body.classList.remove('modal-open');
+}
+
+function showForm(type) {
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const loginTab = document.getElementById('loginTab');
+  const registerTab = document.getElementById('registerTab');
+
+  if (type === 'login') {
+    loginForm.style.display = 'flex';
+    registerForm.style.display = 'none';
+    loginTab.classList.add('active');
+    registerTab.classList.remove('active');
+  } else {
+    loginForm.style.display = 'none';
+    registerForm.style.display = 'flex';
+    loginTab.classList.remove('active');
+    registerTab.classList.add('active');
+  }
+}
+</script>
+
+</html>

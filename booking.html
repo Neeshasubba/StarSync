@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="stylee.css">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astrologer Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+  background: linear-gradient(to bottom right, #851b14, #302b63, #b94646);
+      color: #fff;
+    }
+    header {
+  text-align: center;
+  padding: 80px 20px 20px; 
+      background: linear-gradient(to right, #0d125c, #6e0808);
+}
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    .astrologers-container {
+      overflow-x: scroll;
+      white-space: nowrap;
+      padding: 20px;
+    }
+    .astrologers {
+      display: inline-flex;
+      gap: 20px;
+    }
+    .card {
+      background: linear-gradient(to right, #0d125c, #6e0808);
+
+      padding: 15px;
+      border-radius: 10px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      display: inline-block;
+    }
+    .card img {
+      width: 100px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+    .review {
+      font-size: 0.9rem;
+      color: #ccc;
+      margin-top: 10px;
+    }
+    .price {
+      margin-top: 8px;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+    .booking-form {
+      padding: 20px;
+      background: linear-gradient(to right, #0d125c, #6e0808);
+    }
+    .booking-form h2 {
+      text-align: center;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 400px;
+      margin: auto;
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background-color: #ffab00;
+      color: #000;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ffc107;
+    }
+  </style>
+</head>
+<body>
+    <nav>
+        <a href="astro2.html" alt=""> StarSync</a>
+            <a href="astro2.html">Home</a>
+            <a href="astro2.html#Horoscopes">Horoscopes</a>
+            <a href="http://localhost:5173">Shop</a>
+            <a href="booking.html">Book</a>
+            
+            <a href="astro2.html#contact">Contact</a>
+            <a href="#" onclick="openModal()">Login</a>
+    </nav>
+
+  <header>
+    <h1>StarSync: Book Your Astrologer</h1>
+  </header>
+
+  <section class="astrologers-container">
+    <div class="astrologers">
+      <!-- Repeat this block for 10 astrologers -->
+      <div class="card">
+        <img src="pictures\DrSohiniSastri.webp" alt="Astrologer 1">
+        <h3>Dr.SohiniSastri</h3>
+        <p>Vedic & Horoscope Specialist</p>
+        <div class="price">₹500 per visit</div>
+        <div class="review">⭐⭐⭐⭐⭐<br>“Very accurate and polite.”</div>
+      </div>
+      <div class="card">
+        <img src="pictures\dibyaajyoti-sastri.webp" alt="Astrologer 2">
+        <h3>Dibyaajyoti sastri</h3>
+        <p>Love & Marriage Expert</p>
+        <div class="price">₹650 per visit</div>
+        <div class="review">⭐⭐⭐⭐⭐<br>“Helpful advice and kind.”</div>
+      </div>
+      <div class="card">
+        <img src="pictures\WhatsApp Image 2025-06-19 at 02.08.20_71979003.jpg" alt="Astrologer 3">
+        <h3>Smt. Sampa Saha</h3>
+        <p>Career & Finance Advisor</p>
+        <div class="price">₹800 per visit</div>
+        <div class="review">⭐⭐⭐⭐⭐<br>“Helped with job change decisions.”</div>
+      </div>
+      <div class="card">
+        <img src="pictures\Acharya kashyap.jpg" alt="Astrologer 4">
+        <h3>Acharya kashyap</h3>
+        <p>Health & Wellness Guide</p>
+        <div class="price">₹400 per visit</div>
+        <div class="review">⭐⭐⭐⭐⭐<br>“Good remedy suggestions.”</div>
+      </div>
+      <div class="card">
+        <img src="pictures\pandit satyam.png" alt="Astrologer 5">
+        <h3>pandit Satyam</h3>
+        <p>Kundli & Family Counseling</p>
+        <div class="price">₹550 per visit</div>
+        <div class="review">⭐⭐⭐⭐⭐<br>“Great for family peace issues.”</div>
+      </div>
+      <div class="card">
+        <img src="pictures\Arun Pandit.jpg" alt="Astrologer 6">
+        <h3>Arun Pandit</h3>
+        <p>Gemstone Specialist</p>
+        <div class="price">₹600 per visit</div>
+        <div class="review">⭐⭐⭐⭐<br>“Helped with right gemstone.”</div>
+      </div>
+      <div class="card">
+        <img src="pictures\Nidhi Shrimali.png" alt="Astrologer 7">
+        <h3>Nidhi Shrimali</h3>
+        <p>Spiritual Healing</p>
+        <div class="price">₹700 per visit</div>
+        <div class="review">⭐⭐⭐⭐<br>“So calming and wise.”</div>
+      </div>
+      <div class="card">
+        <img src="pictures\Tanya Pandit.jpg" alt="Astrologer 8">
+        <h3>Tanya Pandit</h3>
+        <p>Numerology Expert</p>
+        <div class="price">₹480 per visit</div>
+        <div class="review">⭐⭐⭐⭐<br>“Numbers never lie!”</div>
+      </div>
+      <div class="card">
+        <img src="pictures\panditrajkumarsharma.avif" alt="Astrologer 9">
+        <h3>pandit rajkumar sharma</h3>
+        <p>Daily Horoscope Guru</p>
+        <div class="price">₹350 per visit</div>
+        <div class="review">⭐⭐⭐⭐<br>“I follow her daily forecast!”</div>
+      </div>
+      <div class="card">
+        <img src="pictures\omkart.jpg" alt="Astrologer 10">
+        <h3>Pandit omkart</h3>
+        <p>Mangal Dosh Expert</p>
+        <div class="price">₹620 per visit</div>
+        <div class="review">⭐⭐⭐<br>“Explained my dosh clearly.”</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking-form">
+    <h2>Book a Consultation</h2>
+    <form id="bookingForm">
+      <input type="text" placeholder="Your Full Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <select required>
+        <option value="">Select Astrologer</option>
+       <option>Dr. Sohini Sastri - ₹500</option>
+  <option>Dibyaajyoti Sastri - ₹650</option>
+  <option>Smt. Sampa Saha - ₹800</option>
+  <option>Acharya Kashyap - ₹400</option>
+  <option>Pandit Satyam - ₹550</option>
+  <option>Arun Pandit - ₹600</option>
+  <option>Nidhi Shrimali - ₹700</option>
+  <option>Tanya Pandit - ₹480</option>
+  <option>Pandit Rajkumar Sharma - ₹350</option>
+  <option>Pandit Omkart - ₹620</option>
+      </select>
+      <input type="date" required>
+      <input type="time" required>
+      <button type="submit">Book Now</button>
+    </form>
+  </section>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      alert("Your booking has been confirmed.");
+    });
+  </script>
+</body>
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <div class="tab-buttons">
+      <button id="loginTab" class="active" onclick="showForm('login')">Login</button>
+      <button id="registerTab" onclick="showForm('register')">Register</button>
+    </div>
+
+    <form id="loginForm" style="display: flex; flex-direction: column;">
+      <input type="text" placeholder="Username" name="username" required />
+      <input type="password" placeholder="Password" name="password" required />
+      <button type="submit">Login</button>
+    </form>
+
+    <form id="registerForm" style="display: none; flex-direction: column;">
+      <input type="text" placeholder="Username" name="username" required />
+      <input type="email" placeholder="Email" name="email" required />
+      <input type="password" placeholder="Password" name="password" required />
+      <input type="password" placeholder="Confirm Password" name="confirm_password" required />
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</div>
+  <script>
+function openModal() {
+  document.getElementById('authModal').style.display = 'flex';
+  document.body.classList.add('modal-open');
+}
+
+function closeModal() {
+  document.getElementById('authModal').style.display = 'none';
+  document.body.classList.remove('modal-open');
+}
+
+function showForm(type) {
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const loginTab = document.getElementById('loginTab');
+  const registerTab = document.getElementById('registerTab');
+
+  if (type === 'login') {
+    loginForm.style.display = 'flex';
+    registerForm.style.display = 'none';
+    loginTab.classList.add('active');
+    registerTab.classList.remove('active');
+  } else {
+    loginForm.style.display = 'none';
+    registerForm.style.display = 'flex';
+    loginTab.classList.remove('active');
+    registerTab.classList.add('active');
+  }
+}
+</script>
+</html>

@@ -1,0 +1,209 @@
+<html>
+
+<head>
+    <title>
+        StarSync
+    </title>
+
+
+</head>
+<link rel="stylesheet" href="stylee.css">
+<!-- LOGIN/REGISTER MODAL -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <div class="tab-buttons">
+      <button id="loginTab" class="active" onclick="showForm('login')">Login</button>
+      <button id="registerTab" onclick="showForm('register')">Register</button>
+    </div>
+
+    <form id="loginForm" style="display: flex; flex-direction: column;">
+      <input type="text" placeholder="Username" name="username" required />
+      <input type="password" placeholder="Password" name="password" required />
+      <button type="submit">Login</button>
+    </form>
+
+    <form id="registerForm" style="display: none; flex-direction: column;">
+      <input type="text" placeholder="Username" name="username" required />
+      <input type="email" placeholder="Email" name="email" required />
+      <input type="password" placeholder="Password" name="password" required />
+      <input type="password" placeholder="Confirm Password" name="confirm_password" required />
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</div>
+<script>
+function openModal() {
+  document.getElementById('authModal').style.display = 'flex';
+  document.body.classList.add('modal-open');
+}
+
+function closeModal() {
+  document.getElementById('authModal').style.display = 'none';
+  document.body.classList.remove('modal-open');
+}
+
+function showForm(type) {
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const loginTab = document.getElementById('loginTab');
+  const registerTab = document.getElementById('registerTab');
+
+  if (type === 'login') {
+    loginForm.style.display = 'flex';
+    registerForm.style.display = 'none';
+    loginTab.classList.add('active');
+    registerTab.classList.remove('active');
+  } else {
+    loginForm.style.display = 'none';
+    registerForm.style.display = 'flex';
+    loginTab.classList.remove('active');
+    registerTab.classList.add('active');
+  }
+}
+</script>
+
+
+<body>
+ 
+
+    <nav>
+        <div class="sidebar">
+            <a href="#home"  alt=""> StarSync</a>
+            <a href="#home">Home</a>
+            <a href="#Horoscopes">Horoscopes</a>
+            <a href="http://localhost:5173">Shop</a>
+            <a href="booking.html">Book</a>
+            
+            <a href="#contact">Contact</a>
+            <a href="#" onclick="openModal()">Login</a>
+
+        </div>
+        
+       
+    </nav>
+   
+
+<a href="#" class="float">
+
+<img height="50" src="pictures\pngwing.com.png" alt="">
+</a>
+    <section id="home">
+       
+    <div class="video-container">
+        <video autoplay loop muted playsinline>
+          <source src="201293-915375233_small.mp4" type="video/mp4">
+                </video>
+        <div class="content">
+          <h1>As above, so below. Your stars, your story</h1>
+          <p></p>
+        </div>
+      </div>
+    </section>
+   
+
+    <section id="Horoscopes">
+    <div class="video-container">
+        <video autoplay loop muted playsinline>
+            <source src="201293-915375233_small.mp4" type="video/mp4">
+        </video>
+        <div class="content">
+            <h2>Explore Your Horoscope</h2>
+            <div class="card-flex">
+                <div class="card">
+                    <img src="pictures/Gemini_Generated_Image_ws8glnws8glnws8g.jpg" alt="Birth Chart">
+                    <div class="card-content">
+                        <h3><a href="birthchart.html">BirthChart</a></h3>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="pictures/Gemini_Generated_Image_ws8glnws8glnws8g.jpg" alt="Compatibility">
+                    <div class="card-content">
+                        <h3><a href="matchmaking.html">Compatibility</a></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+    <!-- </section>
+    <section id="Donate">
+        <h1 class="donate-heading">YOUR IMPACT BEGINS TODAY</h1>
+        <blockquote class="donate-quote">
+            Your generous contribution will immediately go to work supporting the things you care passionately about. Whether it's saving wildlife, protecting our ocean, empowering the world's most innovative scientists and explorers to help solve the planet's mysteries and challenges, or preserving our ancient heritage for future generations—together we'll help change the world.
+    </blockquote>
+    
+    <div class="donate-form">
+        <h2>PAYMENT INFORMATION</h2>
+               
+        <div class="form-fields">
+            <input type="text" placeholder="Credit Card/Debit Card/Paypal" class="input-field">
+            <input type="text" placeholder="Card Number" class="input-field">
+            <input type="text" placeholder="First Name" class="input-field">
+            <input type="text" placeholder="Second Name" class="input-field">
+            <input type="email" placeholder="Your Email" class="input-field">
+            <p>Yes! Please send me Wlife email updates</p>
+            <label for="Yes">Yes</label>
+            <input type="checkbox" name="Yes" id="Yes">
+            <label for="No">No</label>
+            <input type="checkbox" name="No" id="No">
+            <br>
+            <br>
+            <input type="text" placeholder="Address 1:" class="input-field">
+            <input type="text" placeholder="Address 2:" class="input-field">
+            <input type="text" placeholder="city" class="input-field">
+            <input type="search" placeholder="state" class="input-field">
+            <input type="text" placeholder="Zip code" class="input-field">
+
+            
+            <textarea placeholder="Your Message" rows="4" class="input-field"></textarea>
+            <button class="submit-btn">Donate Now!</button>
+        </div>
+        
+        
+    </div>
+        
+    </section> -->
+
+
+    <section id="contact">
+        <h2>Get in Touch</h2>
+    
+            
+            <div class="contact-form">
+               
+                <div class="form-fields">
+                    <input type="text" placeholder="Your Name" class="input-field">
+                    <input type="email" placeholder="Your Email" class="input-field">
+                    <textarea placeholder="Your Message" rows="4" class="input-field"></textarea>
+                    <button class="submit-btn">Send Message</button>
+                </div>
+    
+                
+                <div class="contact-illustration">
+                    <img src="pictures\New-Moon-In-Capricorn.webp" alt="Contact Illustration">
+                </div>
+            </div>
+    
+        </section>
+
+        <footer>
+            <p>&copy; 2024 STARAYNC | All rights reserved</p>
+            <div>
+                <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+            </div>
+        </footer>
+        
+
+        
+</body>
+
+
+
+</html>

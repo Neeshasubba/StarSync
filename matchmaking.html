@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StarSync Match Making</title>
+  <style>
+   body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #851b14, #302b63, #b94646);
+
+  margin: 0;
+  padding: 20px;
+}
+
+ 
+  h1 {
+    text-align: center;
+    color: #fff;
+    margin-top: 40px; 
+    margin-bottom: 20px;
+  }
+ 
+   
+
+    form {
+      display: grid;
+      gap: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, datalist {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #output {
+      white-space: pre-wrap;
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      max-width: 600px;
+      margin: 20px auto 0;
+      font-family: monospace;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .row label {
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    .row input {
+      flex: 1;
+    }
+   fieldset {
+  padding: 20px 15px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+#matchForm fieldset input[type="text"] {
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+fieldset input {
+  margin-top: 5px;
+}
+
+legend {
+  padding: 0 10px;
+  font-size: 1.1em;
+}
+
+  </style>
+</head>
+<link rel="stylesheet" href="stylee.css">
+<body>
+    <nav>
+        
+            <a href="astro2.html"  alt=""> StarSync</a>
+            <a href="astro2.html">Home</a>
+            <a href="astro2.html#Horoscopes">Horoscopes</a>
+            <a href="http://localhost:5173">Shop</a>
+            <a href="booking.html">Book</a>
+            
+            <a href="astro2.html#contact">Contact</a>
+            <a href="#" onclick="openModal()">Login</a>
+
+        </div>
+        
+       
+    </nav>
+  <h1>StarSync Match Making</h1>
+
+  <form id="matchForm">
+    <fieldset>
+      <legend><strong>Male Details</strong></legend>
+      <div class="row">
+        <label>Year:</label><input type="number" id="m_year" required>
+        <label>Month:</label><input type="number" id="m_month" required>
+        <label>Date:</label><input type="number" id="m_date" required>
+      </div>
+      <div class="row">
+        <label>Hour:</label><input type="number" id="m_hours" required>
+        <label>Minutes:</label><input type="number" id="m_minutes" required>
+        <label>Seconds:</label><input type="number" value="0" id="m_seconds" required>
+      </div>
+      <label>Place of Birth:</label>
+      <input type="text" id="m_place" list="m_place_list" required>
+      <datalist id="m_place_list"></datalist>
+    </fieldset>
+
+    <fieldset>
+      <legend><strong>Female Details</strong></legend>
+      <div class="row">
+        <label>Year:</label><input type="number" id="f_year" required>
+        <label>Month:</label><input type="number" id="f_month" required>
+        <label>Date:</label><input type="number" id="f_date" required>
+      </div>
+      <div class="row">
+        <label>Hour:</label><input type="number" id="f_hours" required>
+        <label>Minutes:</label><input type="number" id="f_minutes" required>
+        <label>Seconds:</label><input type="number" value="0" id="f_seconds" required>
+      </div>
+      <label>Place of Birth:</label>
+      <input type="text" id="f_place" list="f_place_list" required>
+      <datalist id="f_place_list"></datalist>
+    </fieldset>
+
+    <button type="submit">Get Ashtakoot Match Score</button>
+  </form>
+
+  <div id="output">Fill the form and click the button above.</div>
+
+  <script>
+    const OPEN_CAGE_API_KEY = "767f6899c82f46ad875c63b1f4f3a244";
+
+    async function getCoordinates(place) {
+      const response = await fetch(`https://api.opencagedata.com/geocode/v1/json?q=${encodeURIComponent(place)}&key=${OPEN_CAGE_API_KEY}`);
+      const data = await response.json();
+      if (data.results.length > 0) {
+        const { lat, lng } = data.results[0].geometry;
+        return { latitude: lat, longitude: lng };
+      } else {
+        throw new Error("Location not found: " + place);
+      }
+    }
+
+    async function updateSuggestions(inputId, listId) {
+      const input = document.getElementById(inputId);
+      const list = document.getElementById(listId);
+      const query = input.value;
+
+      if (query.length < 3) return;
+
+      const url = `https://api.opencagedata.com/geocode/v1/json?q=${encodeURIComponent(query)}&countrycode=in&limit=5&key=${OPEN_CAGE_API_KEY}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      list.innerHTML = '';
+      const uniqueSet = new Set();
+
+      data.results.forEach(result => {
+        const components = result.components;
+        const city = components.city || components.town || components.village || components.state_district;
+        const state = components.state;
+
+        if (city && state) {
+          const label = `${city}, ${state}`;
+          if (!uniqueSet.has(label)) {
+            const option = document.createElement('option');
+            option.value = label;
+            list.appendChild(option);
+            uniqueSet.add(label);
+          }
+        }
+      });
+    }
+
+    document.getElementById("m_place").addEventListener("input", () => updateSuggestions("m_place", "m_place_list"));
+    document.getElementById("f_place").addEventListener("input", () => updateSuggestions("f_place", "f_place_list"));
+
+    document.getElementById("matchForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const output = document.getElementById("output");
+      output.textContent = "Fetching coordinates and match score...";
+
+      try {
+        const malePlace = document.getElementById("m_place").value;
+        const femalePlace = document.getElementById("f_place").value;
+
+        const [maleCoords, femaleCoords] = await Promise.all([
+          getCoordinates(malePlace),
+          getCoordinates(femalePlace)
+        ]);
+
+        const male = {
+          year: +document.getElementById("m_year").value,
+          month: +document.getElementById("m_month").value,
+          date: +document.getElementById("m_date").value,
+          hours: +document.getElementById("m_hours").value,
+          minutes: +document.getElementById("m_minutes").value,
+          seconds: 0,
+          ...maleCoords,
+          timezone: 5.5
+        };
+
+        const female = {
+          year: +document.getElementById("f_year").value,
+          month: +document.getElementById("f_month").value,
+          date: +document.getElementById("f_date").value,
+          hours: +document.getElementById("f_hours").value,
+          minutes: +document.getElementById("f_minutes").value,
+          seconds: 0,
+          ...femaleCoords,
+          timezone: 5.5
+        };
+
+        const response = await fetch("https://json.freeastrologyapi.com/match-making/ashtakoot-score", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": "ShULLx2Ubc5bnucmNQuZx1Oql4XTurOJ9JJoVZQZ"
+          },
+          body: JSON.stringify({
+            male,
+            female,
+            config: {
+              observation_point: "topocentric",
+              language: "en",
+              ayanamsha: "lahiri"
+            }
+          })
+        });
+
+        if (!response.ok) throw new Error("Astrology API Error: " + response.status);
+        const result = await response.json();
+        output.textContent = JSON.stringify(result, null, 2);
+      } catch (err) {
+        output.textContent = "❌ Error: " + err.message;
+      }
+    });
+  </script>
+</body>
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <div class="tab-buttons">
+      <button id="loginTab" class="active" onclick="showForm('login')">Login</button>
+      <button id="registerTab" onclick="showForm('register')">Register</button>
+    </div>
+
+    <form id="loginForm" style="display: flex; flex-direction: column;">
+      <input type="text" placeholder="Username" name="username" required />
+      <input type="password" placeholder="Password" name="password" required />
+      <button type="submit">Login</button>
+    </form>
+
+    <form id="registerForm" style="display: none; flex-direction: column;">
+      <input type="text" placeholder="Username" name="username" required />
+      <input type="email" placeholder="Email" name="email" required />
+      <input type="password" placeholder="Password" name="password" required />
+      <input type="password" placeholder="Confirm Password" name="confirm_password" required />
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</div>
+  <script>
+function openModal() {
+  document.getElementById('authModal').style.display = 'flex';
+  document.body.classList.add('modal-open');
+}
+
+function closeModal() {
+  document.getElementById('authModal').style.display = 'none';
+  document.body.classList.remove('modal-open');
+}
+
+function showForm(type) {
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const loginTab = document.getElementById('loginTab');
+  const registerTab = document.getElementById('registerTab');
+
+  if (type === 'login') {
+    loginForm.style.display = 'flex';
+    registerForm.style.display = 'none';
+    loginTab.classList.add('active');
+    registerTab.classList.remove('active');
+  } else {
+    loginForm.style.display = 'none';
+    registerForm.style.display = 'flex';
+    loginTab.classList.remove('active');
+    registerTab.classList.add('active');
+  }
+}
+</script>
+</html>
